@@ -1,38 +1,106 @@
-.App {
-  text-align: center;
+/* App.css */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e5ddd5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #075e54;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.header img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-right: 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Chat container */
+.chat-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  height: calc(100vh - 110px);
+  padding: 10px;
+  overflow-y: auto;
+  gap: 10px;
+}
+
+/* Message bubble */
+.message {
+  display: flex;
+  gap: 8px;
+  max-width: 70%;
+}
+
+.bubble {
+  padding: 8px 12px;
+  border-radius: 18px;
+  position: relative;
+  display: inline-block;
+  word-wrap: break-word;
+}
+
+.user-bubble {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+}
+
+.bot-bubble {
+  background-color: white;
+  align-self: flex-start;
+}
+
+.message.user {
+  flex-direction: row-reverse;
+}
+
+.message img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  align-self: flex-end;
+}
+
+/* Timestamp */
+.bubble .timestamp {
+  display: block;
+  font-size: 10px;
+  color: gray;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Input bar */
+.input-container {
+  display: flex;
+  padding: 10px;
+  background-color: #f0f0f0;
+}
+
+.input-container input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px 0 0 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.input-container button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #075e54;
   color: white;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.input-container button:hover {
+  background-color: #128c7e;
 }
